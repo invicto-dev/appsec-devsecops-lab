@@ -1,0 +1,14 @@
+rules:
+  - id: node-sqlite-string-concat-sqli
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: >-
+      User-controlled string concatenation inside DatabaseSync.prepare() enables SQL Injection (OWASP A03).
+      Use a parameterized prepared statement (`WHERE col LIKE ?`) and pass user input via `.get(...)` / `.all(...)`.
+    pattern-either:
+      - pattern: |
+          $Q = "..." + $INPUT + "...";
+          ...
+          $DB.prepare($Q)
+      - pattern: $DB.prepare("..." + $INPUT + "...")
+      - pattern: $DB.prepare(`...${$INPUT}...`)

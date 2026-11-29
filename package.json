@@ -1,0 +1,28 @@
+{
+  "name": "appsec-devsecops-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "description": "Hands-on DevSecOps & Application Security Lab (SAST, SCA, Secret Scanning, Container & CI Hardening)",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "jsonwebtoken": "8.5.1",
+    "minimist": "1.2.5",
+    "tar-fs": "2.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.0",
+    "@types/jsonwebtoken": "9.0.7",
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}
